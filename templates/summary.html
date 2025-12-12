@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Summary — GramIQ</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+    h1 { color: #0b5; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 8px; text-align: left; }
+    .summary { margin-top: 12px; }
+    .muted { color: #666; font-size: 0.95rem; }
+    .btn { padding: 8px 12px; background:#07c; color:white; border:none; border-radius:4px; text-decoration:none;}
+  </style>
+</head>
+<body>
+  <h1>Report Summary</h1>
+  <p class="muted">Farmer: <strong>{{ farmer_name }}</strong> — Crop: <strong>{{ crop_name }}</strong></p>
+
+  <div class="summary">
+    <p><strong>Total Income:</strong> {{ total_income }}</p>
+    <p><strong>Total Expense:</strong> {{ total_expense }}</p>
+    <p><strong>Profit / (Loss):</strong> {{ profit_or_loss }}</p>
+    <p><strong>Cost per acre:</strong> {{ cost_per_acre }}</p>
+  </div>
+
+  <h3>Expense Breakdown</h3>
+  <table>
+    <thead><tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th></tr></thead>
+    <tbody>
+      {% for e in expenses %}
+      <tr>
+        <td>{{ e.category }}</td>
+        <td>{{ e.amount }}</td>
+        <td>{{ e.date }}</td>
+        <td>{{ e.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Income Breakdown</h3>
+  <table>
+    <thead><tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th></tr></thead>
+    <tbody>
+      {% for i in incomes %}
+      <tr>
+        <td>{{ i.category }}</td>
+        <td>{{ i.amount }}</td>
+        <td>{{ i.date }}</td>
+        <td>{{ i.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+ <div style="margin-top:18px">
+  <a class="btn" href="/">Back to Form</a>
+  <a class="btn" href="/download-pdf" style="background:#28a745; margin-left:10px;">Download PDF</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GramIQ - Farm Finance Entry</title>
+
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; }
+    h1 { color: #0b5; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+    table, th, td { border: 1px solid #bbb; }
+    th, td { padding: 6px 8px; text-align: left; }
+    .small { font-size: 0.9rem; color: #444; }
+    .btn { padding: 8px 12px; margin: 6px 0; cursor: pointer; }
+    .btn-add { background: #2b8; color: white; border: none; border-radius: 4px; }
+    .btn-submit { background: #07c; color: white; border: none; border-radius: 4px; padding: 10px 16px; font-weight: bold; }
+    .section { margin-top: 18px; padding: 8px; border: 1px solid #eee; border-radius: 6px; }
+    label { display:inline-block; width:140px; }
+    input[type="text"], input[type="number"], input[type="date"], select { padding:6px; width:250px; }
+  </style>
+</head>
+<body>
+  <h1>GramIQ Farm Finance — Data Entry</h1>
+  <p class="small">Fill farmer, crop details and add income & expense rows. Click "Generate Summary" to send data to backend.</p>
+
+  <form method="POST" action="/generate-report">
+    <div class="section">
+      <h3>Farmer & Crop Details</h3>
+      <div>
+        <label for="farmer_name">Farmer Name</label>
+        <input type="text" id="farmer_name" name="farmer_name" required>
+      </div>
+      <div>
+        <label for="crop_name">Crop Name</label>
+        <input type="text" id="crop_name" name="crop_name" required>
+      </div>
+      <div>
+        <label for="season">Season</label>
+        <select id="season" name="season" required>
+          <option value="Kharif">Kharif</option>
+          <option value="Rabi">Rabi</option>
+          <option value="Summer">Summer</option>
+        </select>
+      </div>
+      <div>
+        <label for="total_acres">Total Acres</label>
+        <input type="number" id="total_acres" name="total_acres" step="0.01" required>
+      </div>
+      <div>
+        <label for="date_sowing">Date of Sowing</label>
+        <input type="date" id="date_sowing" name="date_sowing" required>
+      </div>
+      <div>
+        <label for="date_harvest">Date of Harvest</label>
+        <input type="date" id="date_harvest" name="date_harvest">
+      </div>
+      <div>
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location">
+      </div>
+      <div>
+        <label for="total_production">Total Production</label>
+        <input type="number" id="total_production" name="total_production" step="0.01">
+        <span class="small"> (e.g. quintals)</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Expense Details</h3>
+      <table id="expense-table">
+        <thead>
+          <tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" name="expense_category[]"></td>
+            <td><input type="number" step="0.01" name="expense_amount[]"></td>
+            <td><input type="date" name="expense_date[]"></td>
+            <td><input type="text" name="expense_desc[]"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-add" onclick="addExpenseRow()">+ Add Expense Row</button>
+    </div>
+
+    <div class="section">
+      <h3>Income Details</h3>
+      <table id="income-table">
+        <thead>
+          <tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" name="income_category[]"></td>
+            <td><input type="number" step="0.01" name="income_amount[]"></td>
+            <td><input type="date" name="income_date[]"></td>
+            <td><input type="text" name="income_desc[]"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-add" onclick="addIncomeRow()">+ Add Income Row</button>
+    </div>
+
+    <div style="margin-top:14px">
+      <button type="submit" class="btn-submit">Generate Summary</button>
+    </div>
+  </form>
+
+  <script>
+    function addExpenseRow() {
+      const tbody = document.querySelector("#expense-table tbody");
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input type="text" name="expense_category[]"></td>
+        <td><input type="number" step="0.01" name="expense_amount[]"></td>
+        <td><input type="date" name="expense_date[]"></td>
+        <td><input type="text" name="expense_desc[]"></td>
+      `;
+      tbody.appendChild(row);
+    }
+
+    function addIncomeRow() {
+      const tbody = document.querySelector("#income-table tbody");
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input type="text" name="income_category[]"></td>
+        <td><input type="number" step="0.01" name="income_amount[]"></td>
+        <td><input type="date" name="income_date[]"></td>
+        <td><input type="text" name="income_desc[]"></td>
+      `;
+      tbody.appendChild(row);
+    }
+  </script>
+</body>
+</html>

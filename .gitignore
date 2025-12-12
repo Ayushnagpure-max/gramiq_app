@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+ENV/
+env/
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Reports and generated files
+reports/*.pdf
+reports/chart_*.png
+
+# secrets
+.env
